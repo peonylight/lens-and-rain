@@ -124,7 +124,7 @@ flowchart LR
 
 ### (3) Input boxing guardrails (Problem boxing mistake-proofing principles)
 
-- **Tool mutual exclusion under test**: when using tool $W$ to inspect or modify another rule/operator $W_*$, the operator under test $W_*$ must be placed into the $V_0$ slot and must not be double-counted into the active probe $W$ slot (preventing bit-mask misclassification).
+- **Tool mutual exclusion under test**: when using tool $W$ to inspect or modify another rule/operator $W_\ast$, the operator under test $W_\ast$ must be placed into the $V_0$ slot and must not be double-counted into the active probe $W$ slot (preventing bit-mask misclassification).
 - **Pure observational degenerate reduction**: if no substantive state change occurs after the operation (pure measurement / degenerate state), the trailing `| V_1` bit is uniformly set to `0`.
 - **Evolutionary prediction exception**: only when "all conditions are known and future evolutionary state is to be predicted" is the trailing bit set to `0` as a target to be solved; if all conditions are known and no state change occurs after the operation, it is reduced at runtime to the alias `[1, 1, 1 | 0]_deg`.
 
@@ -142,7 +142,7 @@ flowchart LR
 ### (6) Solving and inspection guardrails (Workflow governance)
 
 - **Inspection precedence order**: prior to solving or executing any single-step or multi-step transition, practitioners must inspect slot validity in the strict order of **baseline ($\Omega$) first $\rightarrow$ operands ($V_0 / V_1$) second $\rightarrow$ operator ($W$) third**, aligning with the low-level `Validation precedence pipeline` in [vowl_spec_02.en](vowl_spec_02.en.md) to eliminate ill-posed problems before computation.
-- **Rewrite closure guardrail**: whenever an operator $W_*$ is placed as an operand in $V_0$ and rewritten into $V_1 = W_*'$, modifications must remain strictly closed within $W_*$ and continue targeting the original baseline $\Omega$ without altering evaluation criteria.
+- **Rewrite closure guardrail**: whenever an operator $W_\ast$ is placed as an operand in $V_0$ and rewritten into $V_1 = W_\ast'$, modifications must remain strictly closed within $W_\ast$ and continue targeting the original baseline $\Omega$ without altering evaluation criteria.
 - **Underdetermination convergence (`Parsimony` & `Faithfulness`)**: when `W = 0` introduces operator functional overlap ($\approx_{\mathcal{V}_J}$), practitioners must introduce an externally supplied `Parsimony` criterion (cost/complexity order) to select a minimal candidate operator; when `V_0 = 0` introduces observational blind spots ($\sim_{\mathcal{W}_I}$), solving converges only up to blind-spot equivalence classes unless `Faithfulness` or expanded probes are supplied.
 
 ---
@@ -229,9 +229,9 @@ This section serves as the normative terminology index (Single Source of Truth) 
 
 ### (4) Guardrails, boundary anchors, and distortion attribution
 
-- **Input boxing guardrails** (Problem boxing): upfront modeling rules ensuring accurate slot assignment—specifically enforcing mutual exclusion when an operand operator $W_*$ is placed into $V_0$ for testing/rewriting, and standardizing trailing `| V_1` bit encoding (System positioning Section (2), Formalization Section (3)).
+- **Input boxing guardrails** (Problem boxing): upfront modeling rules ensuring accurate slot assignment—specifically enforcing mutual exclusion when an operand operator $W_\ast$ is placed into $V_0$ for testing/rewriting, and standardizing trailing `| V_1` bit encoding (System positioning Section (2), Formalization Section (3)).
 - **Boundary test anchors** (`[B-<slot>-<state>]`): the 9 semantic anchors (8 anomaly attribution anchors and 1 minimal valid baseline anchor `[B-O-MIN]`) evaluated via the Validation Precedence Pipeline to guarantee unique distortion attribution and circuit breaking (Requires Section (1), System positioning Section (1)).
-- **Rewrite closure guardrail**: the protective constraint enforcing that when an operator $W_*$ placed in $V_0$ is rewritten to $V_1 = W_*'$, modifications remain strictly closed within $W_*$ and still target the original $\Omega$ (System positioning Section (1)).
+- **Rewrite closure guardrail**: the protective constraint enforcing that when an operator $W_\ast$ placed in $V_0$ is rewritten to $V_1 = W_\ast'$, modifications remain strictly closed within $W_\ast$ and still target the original $\Omega$ (System positioning Section (1)).
 - **Self-referential bleed** (`[B-SEQ-SELF]`): the prohibited layer-violation phenomenon wherein solving or auditing attempts to mutate the active outer baseline $\Omega$, $(n, r)$-scale, or fold rule $F$ on the fly to manufacture ideal readouts (Formalization Section (5), Non-normative appendix Section (1)).
 - **Baseline migration isolation**: the mandatory protocol requiring an outer-layer interruption and initiation of an independent trace container $\mathrm{Trace}(\Omega')$ whenever active criteria $\Omega$ must be replaced, prohibiting silent concatenation of historical records (System positioning Section (1), Formalization Section (5), Non-normative appendix Section (1)).
 - **Bundling**: the out-of-step operation packaging multiple outputs or composite configurations into a single $V$-slot occupant without guaranteeing lossless invertibility or implicitly embedding fold rule $F$ (Requires Section (1), System positioning Section (1)).

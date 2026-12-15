@@ -100,7 +100,7 @@ flowchart TB
 - $\xrightarrow{\text{self}}$ (**Intra-Type Self-Loop Edge**): preserves the active 4-bit mask $M$ while executing internal sub-type promotion (`Sub-b` $\to$ `Sub-a`, i.e., discriminator $d: 0 \to 1$), static-chain step progression, or `Parsimony`-guided candidate operator filtering under `[B-W-REDUND]`.
 - $\xrightarrow{+}$ (**Forward Information Accumulation Edge**): decrements core unknown count $k$ (flipping a core bit from `0` $\to$ `1`) or closes forward state prediction into empirical verification (`[1, 1, 1 | 0]` $\to$ `[1, 1, 1 | 1]`), signifying information gain toward convergence.
 - $\xrightarrow{-}$ (**Anomaly-Driven Reverse Transition Edge**): triggered by `[B-*-*]` anomaly anchors, flipping a core bit from `1` $\to$ `0` (invalidating prior assumptions, baselines, or operators) to force upstream reconstruction (strictly prohibited from degenerating into the null problem `[0, 0, 0 | 0]`).
-- $\xrightarrow{\text{detour}}$ (**Role-Reversal Detour Edge**): temporarily reassigns functional slots (e.g., $V_1 \mapsto V_0'$ or $W_* \mapsto V_0$), detouring through another type to execute active probing or rewrite verification before returning to the primary problem.
+- $\xrightarrow{\text{detour}}$ (**Role-Reversal Detour Edge**): temporarily reassigns functional slots (e.g., $V_1 \mapsto V_0'$ or $W_\ast \mapsto V_0$), detouring through another type to execute active probing or rewrite verification before returning to the primary problem.
 - $\xrightarrow{\text{rebox}}$ (**Meta-Transition / Re-boxing Edge**): acknowledges upfront real-world framing error or irreversible physical chaos, permanently terminating the active state-machine instance to redefine $(V_0, \Omega, W, V_1)$ from scratch and instantiate a fresh transition graph.
 - **Legal Terminal / Absorbing States**:
   - `Converged: Complete`: evolving problems converge to `[1, 1, 1 | 1]`; pure observational degenerate problems converge to runtime alias `[1, 1, 1 | 0]_deg`.
@@ -163,8 +163,8 @@ When dual underdetermination or irreversibility depth $r$ renders passive backwa
 
 #### (3.2) Reflexive Operator Inspection & Rewrite Detour
 
-- **Pure evaluation detour**: when inspecting an existing operator $W_*$ without modifying its structure, assigns $V_0 := W_*$ (enforcing slot mutual exclusion) and detours through runtime degenerate alias `[1, 1, 1 | 0]_deg` (or `[1, 1, 1 | 1]` if expected test benchmarks are given).
-- **Rewrite modification detour**: when modifying $W_*$ into $W_*'$, detours through `[1, 1, 1 | 0]` (or `[1, 1, 1 | 1]`), enforces the rewrite closure guardrail (`[B-W-CLOSURE]`), and reinstates $W_*'$ into the active $W$ slot upon passing validation.
+- **Pure evaluation detour**: when inspecting an existing operator $W_\ast$ without modifying its structure, assigns $V_0 := W_\ast$ (enforcing slot mutual exclusion) and detours through runtime degenerate alias `[1, 1, 1 | 0]_deg` (or `[1, 1, 1 | 1]` if expected test benchmarks are given).
+- **Rewrite modification detour**: when modifying $W_\ast$ into $W_\ast'$, detours through `[1, 1, 1 | 0]` (or `[1, 1, 1 | 1]`), enforces the rewrite closure guardrail (`[B-W-CLOSURE]`), and reinstates $W_\ast'$ into the active $W$ slot upon passing validation.
 
 ---
 

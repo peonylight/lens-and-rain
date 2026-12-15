@@ -85,7 +85,7 @@ This document serves as the underlying computation engine and formal constraint 
 
 - $V_0$: initial item/state structure prior to observation or interaction (Section (1) Functional slots).
 - $\Omega$: baseline slot / measurement framework (strictly distinguished from the top-level merged notation; here it refers exclusively to scale and equivalence structures, excluding the concrete readout value $o$).
-- $W$: observation probe, detection instrument, or intervention operator; denoted as $W_*$ when placed as an operand under rewrite, and $W_*'$ as the post-rewrite output (Section (3.2) Rewrite closure guardrail).
+- $W$: observation probe, detection instrument, or intervention operator; denoted as $W_\ast$ when placed as an operand under rewrite, and $W_\ast'$ as the post-rewrite output (Section (3.2) Rewrite closure guardrail).
 - $V_1$: terminal item/state after observation or interaction (Section (1) Functional slots, Section (3.1) Degenerate readout notation).
 
 ### (2) Internal expansion and constraint notation
@@ -189,7 +189,7 @@ The item itself lacks recognizable internal structure (pure random noise), or it
 
 #### (3.1) Specification alignment
 
-Forward execution lacks a valid $W$ to construct an effective transition, or backward inference finds that target readout $o$ falls into an isolated scale region uncovered by $\mathrm{obs}$ up to $\simeq_n$ (violating completeness/covering, Section (6.3) Additional structural properties of $\Omega$); alternatively, $W$ cannot act on the structural type of $V_0$, or rewritten operand operator $W_*$ produces $W_*'$ that no longer targets the original baseline $\Omega$ (violating the rewrite closure guardrail, Section (3.2) Rewrite closure guardrail).
+Forward execution lacks a valid $W$ to construct an effective transition, or backward inference finds that target readout $o$ falls into an isolated scale region uncovered by $\mathrm{obs}$ up to $\simeq_n$ (violating completeness/covering, Section (6.3) Additional structural properties of $\Omega$); alternatively, $W$ cannot act on the structural type of $V_0$, or rewritten operand operator $W_\ast$ produces $W_\ast'$ that no longer targets the original baseline $\Omega$ (violating the rewrite closure guardrail, Section (3.2) Rewrite closure guardrail).
 
 #### (3.2) Structural consequences
 
@@ -245,7 +245,7 @@ Reaches the capacity limit of trace container $\mathrm{Trace}(\Omega)$ and activ
 #### (8.2) Structural consequences
 
 - `[B-SEQ-INF]` (Anomaly attribution | Resource and length limit, $k \to \infty$): the raw trace container can no longer be maintained, forcing activation of fold rule $F : \mathrm{Trace}(\Omega) \to \Omega$ for lossy compression; all subsequent information distortion is attributed strictly to $F$, rather than to $W_t$ or $\Omega$.
-- `[B-SEQ-SELF]` (Anomaly attribution | Layer and privilege violation, self-referential bleed): if an observation or rewrite action (including bundling $W_*$ or a configuration copy into $V_0$ for execution) attempts to mutate the active outer baseline $\Omega$, $(n, r)$, or fold rule $F$, it must be blocked by the rewrite closure guardrail; if criteria genuinely require adjustment, the current observation stream must be severed and baseline migration ($\Omega \to \Omega'$) executed explicitly by the outer layer with strict isolation of the new trace container $\mathrm{Trace}(\Omega')$.
+- `[B-SEQ-SELF]` (Anomaly attribution | Layer and privilege violation, self-referential bleed): if an observation or rewrite action (including bundling $W_\ast$ or a configuration copy into $V_0$ for execution) attempts to mutate the active outer baseline $\Omega$, $(n, r)$, or fold rule $F$, it must be blocked by the rewrite closure guardrail; if criteria genuinely require adjustment, the current observation stream must be severed and baseline migration ($\Omega \to \Omega'$) executed explicitly by the outer layer with strict isolation of the new trace container $\mathrm{Trace}(\Omega')$.
 
 ---
 
@@ -257,7 +257,7 @@ At implementation time, all 15 problem types automatically inherit the following
 
 #### (1.1) `[T-V0:1]` (Source known, aligned with Section (1) Functional slots)
 
-- Default behavior: initial item/state structure is explicitly supplied, serving directly as the origin for transition operators; if an operand operator $W_*$ is placed here, slot mutual-exclusion isolation applies.
+- Default behavior: initial item/state structure is explicitly supplied, serving directly as the origin for transition operators; if an operand operator $W_\ast$ is placed here, slot mutual-exclusion isolation applies.
 - Boundary sensitivity: performs pre-execution validation of item structural validity, guarding against `[B-V0-CHAOS]` ($V_0$ structural chaos).
 
 #### (1.2) `[T-V0:0]` (Source unknown, aligned with Section (2) Scale markers, Section (4) Relative duality, Section (6.2) Information compression)
@@ -291,7 +291,7 @@ At implementation time, all 15 problem types automatically inherit the following
 
 #### (1.8) `[T-V1:1]` (Evolving state, aligned with Section (2) Scale markers, Section (3.2) Rewrite closure guardrail)
 
-- Default behavior: involves substantive state transition $V_1 = \mathrm{upd}(W, V_0)$, constrained by $r$-order directional bounds; if probe $W_*$ is placed into $V_0$ and rewritten to $V_1 = W_*'$, it must pass the rewrite closure guardrail while still targeting the original $\Omega$ (guarding against `[B-W-CLOSURE]`).
+- Default behavior: involves substantive state transition $V_1 = \mathrm{upd}(W, V_0)$, constrained by $r$-order directional bounds; if probe $W_\ast$ is placed into $V_0$ and rewritten to $V_1 = W_\ast'$, it must pass the rewrite closure guardrail while still targeting the original $\Omega$ (guarding against `[B-W-CLOSURE]`).
 
 ### (2) Global execution and isolation rules
 
@@ -309,7 +309,7 @@ When `Omega = 0` (`[T-O:0]`, target constraints unlocked / readout to be solved,
 
 #### (2.2) Dynamic roles, slot mutual exclusion, and anti-self-referential bleed guardrails (Section (1) Functional slots, Section (3.2) Rewrite closure guardrail, Section (7.2) Baseline migration boundaries)
 
-- Slot mutual-exclusion principle: items are distinguished solely by functional slot rather than ontological isolation. Within the same single-step transition, once an operand operator $W_*$ is assigned to the $V_0$ slot ($V_0 := W_*$), it is treated strictly as a passive structural operand and must not simultaneously count toward the given status of the active probe $W$ slot (i.e., the `1/0` bit of the $W$ slot depends solely on whether the external controlling operator $W$ executing detection/rewrite is supplied).
+- Slot mutual-exclusion principle: items are distinguished solely by functional slot rather than ontological isolation. Within the same single-step transition, once an operand operator $W_\ast$ is assigned to the $V_0$ slot ($V_0 := W_\ast$), it is treated strictly as a passive structural operand and must not simultaneously count toward the given status of the active probe $W$ slot (i.e., the `1/0` bit of the $W$ slot depends solely on whether the external controlling operator $W$ executing detection/rewrite is supplied).
 - Anti-self-referential bleed: no problem type is permitted to mutate the active outer baseline $\Omega$, $(n, r)$, or fold rule $F$ as a side effect during single-step observation or bundling (guarding against `[B-SEQ-SELF]`).
 
 #### (2.3) Default multi-step execution rules (Section (2) Scale markers, Section (5) Static sequence reduction and trace encapsulation, Section (7.1) Bundling boundaries)
@@ -345,7 +345,7 @@ In this group, all three leading core slots `(V_0, Omega, W)` are given ($k=0$),
 
 - **Structure and compression verification**: primary battleground for conditional switches (Section (6.1) Structure preservation, Section (6.2) Information compression), enabling verification of `Homomorphism`, `Equivariance`, or `Faithfulness` in Sub-b.
 - **Identity degenerate reduction**: if actual execution exhibits an identity update and retaining the terminal slot is unnecessary, it can be reduced via Section (3.1) Degenerate readout notation to align with `[1, 1, 1 | 0]`.
-- **Rewrite closure audit**: if $W$ rewrites an operand operator $W_*$, compliance audit against the rewrite closure guardrail must be executed (guarding against `[B-W-CLOSURE]`).
+- **Rewrite closure audit**: if $W$ rewrites an operand operator $W_\ast$, compliance audit against the rewrite closure guardrail must be executed (guarding against `[B-W-CLOSURE]`).
 
 #### (1.3) Multi-step specialization and safety boundaries
 
@@ -366,7 +366,7 @@ In this group, all three leading core slots `(V_0, Omega, W)` are given ($k=0$),
 #### (2.2) Core coupling and switches
 
 - **Blind-spot-bounded backward inference**: inferring internal $V_1$ from external readout $o$ in Sub-a remains bounded by observational blind spots $\sim_{\mathcal{W}_I}$ (normal external indicators do not guarantee lossless internal $V_1$).
-- **Rewrite closure audit**: in Sub-b, if the target item is another probe $W_*$ ($V_0 = W_*$), the rewrite closure guardrail must be activated to ensure $V_1 = W_*'$ still targets the original $\Omega$ (guarding against `[B-W-CLOSURE]`).
+- **Rewrite closure audit**: in Sub-b, if the target item is another probe $W_\ast$ ($V_0 = W_\ast$), the rewrite closure guardrail must be activated to ensure $V_1 = W_\ast'$ still targets the original $\Omega$ (guarding against `[B-W-CLOSURE]`).
 
 #### (2.3) Multi-step specialization and safety boundaries
 
@@ -685,7 +685,7 @@ This section serves as the normative terminology index (Single Source of Truth) 
 - **Homomorphism**: preservation by $\mathrm{obs}(W, -)$ up to $\simeq_n$ of algebraic operations externally supplied on both $V$ and $\Omega$ (Section (6.1) Structure preservation).
 - **Continuity**: preservation by $\mathrm{obs}(W, -)$ of direction or refinement orders externally supplied on $V$ and $\Omega$ compatible with irreversibility bound $r$ and $\simeq_n$ (and preservation of limits only if corresponding completion structure is supplied) (Section (6.1) Structure preservation).
 - **Equivariance**: commutation up to $\simeq_n$ of $\mathrm{obs}(W, -)$ with compatible transformation actions $G$ supplied on both slots (Section (6.1) Structure preservation).
-- **Naturality**: the natural commutation condition satisfied between an operand-indexed operator family $W_{(-)}$ and a transition pair $(f, f_*)$ on $V$ and $\Omega$ (Section (6.1) Structure preservation).
+- **Naturality**: the natural commutation condition satisfied between an operand-indexed operator family $W_{(-)}$ and a transition pair $(f, f_\ast)$ on $V$ and $\Omega$ (Section (6.1) Structure preservation).
 - **Faithfulness / Point-separation**: the blind-spot-free guarantee that observational equivalence refines a supplied equivalence relation on the $V$ slot ($v \sim_{\mathcal{W}_I} v' \implies v \simeq_V v'$) (Section (6.2) Information compression).
 - **Parsimony**: the principle of selecting a minimal sub-index $I' \subseteq I$ under a cost order on operator index domain $I$ that preserves the blind-spot partition up to logical extensionality ($\forall v, v',\; v \sim_{\mathcal{W}_{I'}} v' \iff v \sim_{\mathcal{W}_I} v'$) (Section (6.2) Information compression).
 - **Decidability**: an explicit, well-defined predicate on $\Omega$ determining whether any two readouts satisfy $\simeq_n$ (Section (6.3) Additional structural properties of $\Omega$).
@@ -701,6 +701,6 @@ This section serves as the normative terminology index (Single Source of Truth) 
 
 ### (2) Mutation and attribution semantics
 
-- **Rewrite closure guardrail**: the protective constraint enforcing that when an operator $W_*$ placed in $V_0$ is updated to $V_1 = W_*'$, modifications remain strictly closed within $W_*$, preserve valid $W$-slot status, and still target the original $\Omega$ (Section (3.2) Rewrite closure guardrail).
-- **In-band / Out-of-scope mutation**: controlled updates $V_0 \to V_1$ (including compliant rewrites $W_* \to W_*'$) permitted within single-step transition, contrasted against prohibited out-of-scope mutations that alter the active outer $\Omega$, $(n, r)$, or $F$ as a side effect (System positioning Section (2) Non-goals, Section (3.2) Rewrite closure guardrail).
-- **Self-referential bleed**: the layer-violation phenomenon wherein $W_*$ or a configuration containing a structural copy of $\Omega$ bundled into $V_0$ attempts to trigger outer baseline migration or mutate ambient rules during execution (Section (7.2) Baseline migration boundaries).
+- **Rewrite closure guardrail**: the protective constraint enforcing that when an operator $W_\ast$ placed in $V_0$ is updated to $V_1 = W_\ast'$, modifications remain strictly closed within $W_\ast$, preserve valid $W$-slot status, and still target the original $\Omega$ (Section (3.2) Rewrite closure guardrail).
+- **In-band / Out-of-scope mutation**: controlled updates $V_0 \to V_1$ (including compliant rewrites $W_\ast \to W_\ast'$) permitted within single-step transition, contrasted against prohibited out-of-scope mutations that alter the active outer $\Omega$, $(n, r)$, or $F$ as a side effect (System positioning Section (2) Non-goals, Section (3.2) Rewrite closure guardrail).
+- **Self-referential bleed**: the layer-violation phenomenon wherein $W_\ast$ or a configuration containing a structural copy of $\Omega$ bundled into $V_0$ attempts to trigger outer baseline migration or mutate ambient rules during execution (Section (7.2) Baseline migration boundaries).

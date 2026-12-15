@@ -36,7 +36,7 @@ The VOW lens is a pure relational skeleton built on relative scales. As long as 
 - Foundational set-theoretic or categorical reconstruction: This specification does not construct a universal ambient category, assume universal product objects ($\Omega \times V$), or import set-theoretic axioms beyond syntactic parameter indexing $(I, J)$.
 - Dynamic policy generation or closed-loop control: Selecting or synthesizing subsequent operators $W_{t+1}$ dynamically from prior readouts $o_{t}$ belongs to external sequence orchestration; the core specification governs static pre-ordered sequences ($\vec{W}$) and unactivated assembly markers $(x, y, z)$.
 - Lossless state recovery or universal serialization: Bundling composite outputs into $V$ is a single-slot packaging operation rather than a lossless invertible pairing, and trace folding ($F$) is not assumed to be information-preserving unless external structure (Section (6.3)) is supplied.
-- Self-referential environment mutation: Executing rewritten operators ($W_{*} \rightarrow W_{*}^{\prime}$) or bundled configuration copies inside $V_0$ is strictly bound by rewrite closure guardrails and does not serve as a mechanism for in-band mutation of $\Omega$, $(n, r)$, or $F$.
+- Self-referential environment mutation: Executing rewritten operators ($W_\ast \rightarrow W_\ast^{\prime}$) or bundled configuration copies inside $V_0$ is strictly bound by rewrite closure guardrails and does not serve as a mechanism for in-band mutation of $\Omega$, $(n, r)$, or $F$.
 
 ## Core notation
 
@@ -96,9 +96,9 @@ Two cases abbreviate to the single-output form $\langle W, V_0 \rangle \to o$ (w
 
 #### (3.2) Rewrite closure guardrail
 
-When a $W$-slot occupant $W_{*}$ is placed into the $V_{0}$ slot (acting as an operand rather than the active operator) and yields $V_1 = W_*'$, modifications are strictly closed within $W_{*}$:
+When a $W$-slot occupant $W_\ast$ is placed into the $V_{0}$ slot (acting as an operand rather than the active operator) and yields $V_1 = W_\ast'$, modifications are strictly closed within $W_\ast$:
 
-- Validity preservation: $W_{*}^{\prime}$ must remain a valid $W$-slot occupant targeting the original $\Omega$.
+- Validity preservation: $W_\ast^{\prime}$ must remain a valid $W$-slot occupant targeting the original $\Omega$.
 - Scope invariance: mutating $\Omega$, its $(n, r)$-scale, or the fold rule $F$ as an out-of-scope mutation of updating $V_{0}$ is prohibited (see Sections (5) and (7.2)).
 
 ### (4) Relative duality
@@ -136,7 +136,7 @@ Subsections (6.1)–(6.3) require prerequisite structure to be supplied before a
 - Homomorphism: requires binary or algebraic operations supplied on both $V$ and $\Omega$ such that $\mathrm{obs}(W, -)$ preserves the operation up to $\simeq_{n}$.
 - Continuity: requires a direction or refinement order (compatible with bound $r$ and $\simeq_{n}$) externally supplied on $V$ and $\Omega$ such that $\mathrm{obs}(W, -)$ preserves this directional order (and preserves limits only if corresponding completion structure is supplied).
 - Equivariance: requires compatible transformation actions $G$ supplied on both slots such that $\mathrm{obs}(W, g \cdot V) \simeq_n \rho(g) \cdot \mathrm{obs}(W, V)$.
-- Naturality: requires an operand-indexed operator family $W_{(-)}$ (indexed by $V$-slot items as an external index domain) and a supplied transition pair $(f, f_*)$ on $V$ and $\Omega$ respectively, such that $\mathrm{obs}(W_{V'}, f(V)) \simeq_n f_*(\mathrm{obs}(W_V, V))$ (for $f: V \to V'$).
+- Naturality: requires an operand-indexed operator family $W_{(-)}$ (indexed by $V$-slot items as an external index domain) and a supplied transition pair $(f, f_\ast)$ on $V$ and $\Omega$ respectively, such that $\mathrm{obs}(W_{V'}, f(V)) \simeq_n f_\ast(\mathrm{obs}(W_V, V))$ (for $f: V \to V'$).
 
 #### (6.2) Information compression
 
@@ -177,7 +177,7 @@ Both bundling and baseline (threshold) migration remain strictly outside single-
 
 - Trace isolation: switching from $\Omega$ to $\Omega^{\prime}$ initiates an independent $\mathrm{Trace}(\Omega')$; incorporating prior records requires an explicitly defined remapping or re-evaluation rather than silent concatenation.
 - Tiered diagnostic attribution: if substituting $W$ within the fixed $\Omega$ still fails to separate distinct $V$ items, the discriminative bottleneck resides in either $\mathcal{W}_{I}$ or $\Omega$; baseline-discontinuity distortion is formally accounted to $\Omega$ when an explicit baseline migration is executed to resolve that bottleneck.
-- Preventing self-referential bleed: when $W_{*}$ or an entire configuration (even one containing a structural copy of $\Omega$) is bundled into $V_{0}$, the rewrite closure guardrail remains strictly in force—the internal copy acts solely as passive operand data isolated from the active scoped $\Omega$. Updates may yield $W_{*}^{\prime}$ or modify the bundled operand, but must never trigger baseline migration as an out-of-scope mutation.
+- Preventing self-referential bleed: when $W_\ast$ or an entire configuration (even one containing a structural copy of $\Omega$) is bundled into $V_{0}$, the rewrite closure guardrail remains strictly in force—the internal copy acts solely as passive operand data isolated from the active scoped $\Omega$. Updates may yield $W_\ast^{\prime}$ or modify the bundled operand, but must never trigger baseline migration as an out-of-scope mutation.
 
 ## Notation and terminology
 
@@ -204,7 +204,7 @@ This section serves as the normative terminology index (Single Source of Truth) 
 - **Homomorphism**: preservation by $\mathrm{obs}(W, -)$ up to $\simeq_n$ of algebraic operations externally supplied on both $V$ and $\Omega$ (Section (6.1) Structure preservation).
 - **Continuity**: preservation by $\mathrm{obs}(W, -)$ of direction or refinement orders externally supplied on $V$ and $\Omega$ compatible with irreversibility bound $r$ and $\simeq_n$ (and preservation of limits only if corresponding completion structure is supplied) (Section (6.1) Structure preservation).
 - **Equivariance**: commutation up to $\simeq_n$ of $\mathrm{obs}(W, -)$ with compatible transformation actions $G$ supplied on $V$ and $\Omega$ (Section (6.1) Structure preservation).
-- **Naturality**: the natural commutation condition satisfied between an operand-indexed operator family $W_{(-)}$ and a transition pair $(f, f_*)$ on $V$ and $\Omega$ (Section (6.1) Structure preservation).
+- **Naturality**: the natural commutation condition satisfied between an operand-indexed operator family $W_{(-)}$ and a transition pair $(f, f_\ast)$ on $V$ and $\Omega$ (Section (6.1) Structure preservation).
 - **Faithfulness / Point-separation**: the blind-spot-free guarantee that observational equivalence refines a supplied equivalence relation on the $V$ slot ($v \sim_{\mathcal{W}_I} v' \implies v \simeq_V v'$) (Section (6.2) Information compression).
 - **Parsimony**: the principle of selecting a minimal sub-index $I' \subseteq I$ under a cost order on operator index domain $I$ that preserves the blind-spot partition up to logical extensionality ($\forall v, v',\; v \sim_{\mathcal{W}_{I'}} v' \iff v \sim_{\mathcal{W}_I} v'$) (Section (6.2) Information compression).
 - **Decidability**: an explicit, well-defined predicate on $\Omega$ determining whether any two readouts satisfy $\simeq_n$ (Section (6.3) Additional structural properties of $\Omega$).
@@ -220,9 +220,9 @@ This section serves as the normative terminology index (Single Source of Truth) 
 
 ### (2) Mutation and attribution semantics
 
-- **Rewrite closure guardrail**: the protective constraint enforcing that when an operator $W_*$ placed in $V_0$ is updated to $V_1 = W_*'$, modifications remain strictly closed within $W_*$, preserve valid $W$-slot status, and still target the original $\Omega$ (Section (3.2) Rewrite closure guardrail).
-- **In-band / Out-of-scope mutation**: controlled updates $V_0 \to V_1$ (including compliant rewrites $W_* \to W_*'$) permitted within single-step transition, contrasted against prohibited out-of-scope mutations that alter the active outer $\Omega$, $(n, r)$, or $F$ as a side effect (System positioning Section (2) Non-goals, Section (3.2) Rewrite closure guardrail).
-- **Self-referential bleed**: the layer-violation phenomenon wherein $W_*$ or a configuration containing a structural copy of $\Omega$ bundled into $V_0$ attempts to trigger outer baseline migration or mutate ambient rules during execution (Section (7.2) Baseline migration boundaries).
+- **Rewrite closure guardrail**: the protective constraint enforcing that when an operator $W_\ast$ placed in $V_0$ is updated to $V_1 = W_\ast'$, modifications remain strictly closed within $W_\ast$, preserve valid $W$-slot status, and still target the original $\Omega$ (Section (3.2) Rewrite closure guardrail).
+- **In-band / Out-of-scope mutation**: controlled updates $V_0 \to V_1$ (including compliant rewrites $W_\ast \to W_\ast'$) permitted within single-step transition, contrasted against prohibited out-of-scope mutations that alter the active outer $\Omega$, $(n, r)$, or $F$ as a side effect (System positioning Section (2) Non-goals, Section (3.2) Rewrite closure guardrail).
+- **Self-referential bleed**: the layer-violation phenomenon wherein $W_\ast$ or a configuration containing a structural copy of $\Omega$ bundled into $V_0$ attempts to trigger outer baseline migration or mutate ambient rules during execution (Section (7.2) Baseline migration boundaries).
 
 ## Non-normative appendix
 
@@ -232,4 +232,4 @@ Because the core specification remains ontologically neutral, it can be instanti
 
 - Scale-agnostic general skeleton: Applicable whether the target occupant in $V$ is micro-level source code or a single experiment, or macro-level business strategy or an entire legacy configuration, provided the functional slot roles $(V, \Omega, W)$ are clearly assigned.
 - Modular orchestration and rule swapping: Fold rules ($F$) and conditional switches (Section (6)) act as decoupled components, while stateless execution is natively supported via degenerate identity transitions (Section (3.1)). When an outer scheduler (human or system) determines that a reduction strategy or orchestration topology (such as a DAG feeding static $\vec{W}$ paths) is unsuitable, it can swap the external scheduler or configure a new $F$ between runs without altering underlying single-step observation ($\mathrm{obs}$).
-- Clear variation boundaries and distortion attribution: Strictly separates readout evaluation ($\mathrm{obs}$), state perturbation ($\mathrm{upd}$), operator/probe rewrite ($W_{*}\rightarrow W_{*}^{\prime}$), trace compression ($F$), and baseline threshold migration $(\Omega \to \Omega')$, ensuring every unit of structural change or information loss has explicit accountability during controlled operator evolution or compression.
+- Clear variation boundaries and distortion attribution: Strictly separates readout evaluation ($\mathrm{obs}$), state perturbation ($\mathrm{upd}$), operator/probe rewrite ($W_\ast\rightarrow W_\ast^{\prime}$), trace compression ($F$), and baseline threshold migration $(\Omega \to \Omega')$, ensuring every unit of structural change or information loss has explicit accountability during controlled operator evolution or compression.
