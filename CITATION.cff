@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use any specifications, frameworks, or notes from this digital garden in your work, please cite this repository."
+title: "Lens and Rain"
+abstract: "An evolving digital garden and open repository of formal specifications, mental models, and exploratory notes across systems thinking and inquiry."
+authors:
+  - name: "Peony Light"
+date-released: 2026-12-16
+repository-code: "https://github.com/peonylight/lens-and-rain"
+license: CC-BY-4.0
+keywords:
+  - digital-garden
+  - formal-specification
+  - obsidian
+  - problem-solving
+  - systems-thinking
