@@ -7,12 +7,12 @@ tags:
   - layer/appl
   - lang/en
 originated: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # [appl] A Grammar of Inquiry
 
-> `Updated: 2026-12-15`
+> `Updated: 2026-12-16`
 
 Goal: To reveal the hidden structure behind everyday phenomena.
 
@@ -47,7 +47,9 @@ Below are four symbols that form the foundation of this grammar:
 - `O`: Scale / Score (Where do we see the difference?)
 - `V1`: Endpoint / Output (What is it afterward?)
 
-Next, we simply plug in concrete meanings to generate a valid sentence.
+And the core relation is `V0` → `W` → `(O, V1)`.
+
+Don't worry about memorizing these symbols—we simply plug in concrete meanings to generate a valid sentence.
 
 ---
 
@@ -57,31 +59,49 @@ Here are a few demonstrations of this "grammar."
 
 ### (1) Measurement and Evolution
 
-You `V0` obtain your weight `O` through a scale `W`. You do not lose weight simply by weighing yourself (`V1 = V0`).
+You step on a scale, producing a weight reading while your body remains unchanged.
 
-Sure, at the molecular level, just being alive burns ATP (`V1 ≠ V0`)—that's the **blind spot** of the scale `W`.
+> `you` → `scale` → `(weight reading, unchanged you)`
 
-A month later, you discover a new weight `O' ≠ O`, and you know that your past self `V0` has evolved into `V1`.
+Sure, at the molecular level, just being alive burns ATP (`changed you`)—that's the **blind spot** of the scale.
 
-Yet you realize there are many `W'` (sleep schedule, diet, exercise...) acting as **possible causes**.
+A month later, you discover a new weight, and you know that your past self has evolved.
+
+> `past you` → `time` → `(new weight, current you)`
+
+Still, you realize there are many factors (sleep schedule, diet, exercise...) acting as **possible causes**.
+
+> `past you` → `sleep, diet, exercise...` → `(new weight, current you)`
 
 ### (2) Human Learning
 
-You `V0` follow your own way of learning `W` and produce notes `O`, yet effective learning happens when you truly understand (`V1 ≠ V0`)—not in the quantity or aesthetics of your notes `O`.
+You apply a study method, generating notes alongside your actual understanding.
 
-Plenty of study techniques and tutorials `W` out there can generate superficial results `O`, without guaranteeing any real transformation (`V1 ≠ V0`).
+> `you` → `study method` → `(notes, your understanding)`
 
-Problems often stem from a **misplacement of goals**. Achieving `V1 ≠ V0` and achieving `O` look similar, yet they aren't quite the same.
+Effective learning happens when you truly understand (`changed you`)—not in the quantity or aesthetics of your notes.
+
+Plenty of study techniques and tutorials out there can generate superficial results, without guaranteeing any real transformation.
+
+> `you` → `tutorials` → `(superficial results, unchanged you)`
+
+Problems often stem from a **misplacement of goals**. Achieving real transformation and achieving superficial results look similar, yet they aren't quite the same.
 
 ### (3) Communication
 
-You and I are trying to describe the same concept `V0`. The concept itself does not change simply by being described (`V1 = V0`).
+You and I are trying to describe the same concept. The concept itself does not change simply by being described.
 
-You generate an interpretation `O` through your method `W`; I generate an interpretation `O'` through my method `W'`.
+You apply your perspective to arrive at your own interpretation.
 
-Most of the time, we **can only see our respective interpretations**—maybe they're the same (`O = O'`), maybe they're different (`O ≠ O'`).
+> `concept` → `your perspective` → `(your interpretation, unchanged concept)`
 
-However, true communication happens when we try to understand each other's methods `W` and `W'`, and the concept `V0` we're actually trying to describe.
+Meanwhile, I apply my perspective to generate my own interpretation.
+
+> `concept` → `my perspective` → `(my interpretation, unchanged concept)`
+
+Most of the time, we **can only see our respective interpretations**—maybe they're the same, maybe they're different.
+
+However, true communication happens when we try to understand each other's perspectives—and the underlying concept itself.
 
 ---
 
